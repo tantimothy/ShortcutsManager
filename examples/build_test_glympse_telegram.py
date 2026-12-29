@@ -44,7 +44,7 @@ OUT_DIR = Path(__file__).resolve().parent
 # it instantly. This is the landmark's own real, public street address.
 TEST_ADDRESS = "1 Bayfront Avenue"  # Marina Bay Sands' public street address, not the owner's
 TELEGRAM_BLURB = "Here's my live location, tap to view:"
-TELEGRAM_USERNAME = "your_username"  # public @username to jump straight to, no contact picker
+TELEGRAM_USERNAME = "your_username"  # set to the public @username to jump straight to, no contact picker
 
 
 def literal(text):
