@@ -231,6 +231,18 @@ one bit of actual behavior it adds: leaving the shortcut-name prompt
 blank runs `list-shortcuts` first, then re-prompts, so you don't have to
 already know the exact name.
 
+The menu is split into "Full library inventory" (`inspect`, `dump-raw`,
+`extract-all`, `folders`, `automations`) and "Single-shortcut tools"
+(`list-shortcuts`, `extract-one`, `map-calls`) -- a real distinction, not
+a layout choice: the first group is exactly `scripts/
+extract_everything.sh`'s 5 steps, in the same order; the second group
+operates on one shortcut picked by name, so it was never part of "the
+full inventory" regardless of how the menu happened to be laid out.
+`run_all()` (menu option 1) calls `extract_everything.sh` directly rather
+than re-listing its steps, so there's exactly one place that defines what
+"the full inventory" means -- if that script's steps ever change, option
+1 doesn't need a matching edit to stay correct.
+
 Originally written in Python (`shortcuts_manager/tui.py`) before being
 rewritten in bash on request -- two things worth knowing if you touch
 this again:

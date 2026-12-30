@@ -76,18 +76,38 @@ run_cli() {
   read -r -p $'\nPress Enter to return to the menu...' _ || true
 }
 
+# Option 1 is literally this script, not a reimplementation of it -- so
+# there's exactly one place that defines what "the full inventory" means,
+# and running option 1 behaves identically to running it yourself
+# (including its own log file), not just similarly.
+run_all() {
+  echo
+  echo "\$ scripts/extract_everything.sh"
+  echo
+  ./scripts/extract_everything.sh
+  local code=$?
+  echo
+  echo "(exit $code)"
+  read -r -p $'\nPress Enter to return to the menu...' _ || true
+}
+
 print_menu() {
   echo
   echo "shortcuts_manager -- what do you want to do?"
   echo
-  echo "  1) Inspect schema (tables/columns/row counts)"
-  echo "  2) Dump every table's raw rows to JSON"
-  echo "  3) List every shortcut by name"
-  echo "  4) Extract one shortcut as an editable unsigned plist"
-  echo "  5) Map a shortcut and everything it calls"
-  echo "  6) Extract everything: plists, signed binaries, pseudocode, call graph"
-  echo "  7) Export folder hierarchy"
-  echo "  8) Export Personal Automations"
+  echo "Full library inventory (same as scripts/extract_everything.sh):"
+  echo "  1) Run all of the below in one go"
+  echo "  2) Inspect schema (tables/columns/row counts)"
+  echo "  3) Dump every table's raw rows to JSON"
+  echo "  4) Extract everything: plists, signed binaries, pseudocode, call graph"
+  echo "  5) Export folder hierarchy"
+  echo "  6) Export Personal Automations"
+  echo
+  echo "Single-shortcut tools (not part of the full inventory above):"
+  echo "  7) List every shortcut by name"
+  echo "  8) Extract one shortcut as an editable unsigned plist"
+  echo "  9) Map a shortcut and everything it calls"
+  echo
   echo "  q) Quit"
 }
 
@@ -105,14 +125,15 @@ while true; do
 
   case "$choice" in
     q|quit|exit) break ;;
-    1) prompt_out && run_cli inspect "${OUT_ARGS[@]}" ;;
-    2) prompt_out && run_cli dump-raw "${OUT_ARGS[@]}" ;;
-    3) run_cli list-shortcuts ;;
-    4) prompt_name && prompt_out && run_cli extract-one --name "$NAME" "${OUT_ARGS[@]}" ;;
-    5) prompt_name && prompt_out && run_cli map-calls --name "$NAME" "${OUT_ARGS[@]}" ;;
-    6) prompt_out && run_cli extract-all "${OUT_ARGS[@]}" ;;
-    7) prompt_out && run_cli folders "${OUT_ARGS[@]}" ;;
-    8) prompt_out && run_cli automations "${OUT_ARGS[@]}" ;;
+    1) run_all ;;
+    2) prompt_out && run_cli inspect "${OUT_ARGS[@]}" ;;
+    3) prompt_out && run_cli dump-raw "${OUT_ARGS[@]}" ;;
+    4) prompt_out && run_cli extract-all "${OUT_ARGS[@]}" ;;
+    5) prompt_out && run_cli folders "${OUT_ARGS[@]}" ;;
+    6) prompt_out && run_cli automations "${OUT_ARGS[@]}" ;;
+    7) run_cli list-shortcuts ;;
+    8) prompt_name && prompt_out && run_cli extract-one --name "$NAME" "${OUT_ARGS[@]}" ;;
+    9) prompt_name && prompt_out && run_cli map-calls --name "$NAME" "${OUT_ARGS[@]}" ;;
     *) echo "Not a valid choice: $choice" ;;
   esac
 done

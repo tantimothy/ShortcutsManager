@@ -153,9 +153,8 @@ Automation permission `folders` needs.
 
 ## Interactive menu
 
-All of the above (`inspect`, `dump-raw`, `list-shortcuts`, `extract-one`,
-`map-calls`, `extract-all`, `folders`, `automations`) in one numbered
-menu, if you'd rather not remember command names and flags:
+All of the above in one numbered menu, if you'd rather not remember
+command names and flags:
 
 ```
 scripts/tui.sh
@@ -164,9 +163,20 @@ scripts/tui.sh
 Not a separate implementation -- each menu choice just runs the same
 `python3 -m shortcuts_manager.cli <command> ...` this project's other
 `scripts/` wrappers run directly, so behavior, including error messages,
-is identical to running the command yourself. `extract-one`/`map-calls`
-let you leave the shortcut name blank to list every shortcut first, then
-re-prompt.
+is identical to running the command yourself. The menu is split into
+two groups, matching a real distinction, not just a layout choice:
+
+- **Full library inventory** (`inspect`, `dump-raw`, `extract-all`,
+  `folders`, `automations`) -- the same 5 steps `scripts/
+  extract_everything.sh` runs, in the same order. The menu's own "run all
+  of the below" option *is* that script (not a reimplementation of it),
+  so there's exactly one place that defines what "the full inventory"
+  means.
+- **Single-shortcut tools** (`list-shortcuts`, `extract-one`,
+  `map-calls`) -- operate on one shortcut you pick by name, not the whole
+  library, so they're not part of "the full inventory" at all, picked or
+  not. `extract-one`/`map-calls` let you leave the name blank to list
+  every shortcut first, then re-prompt.
 
 ## Editing an existing shortcut
 
